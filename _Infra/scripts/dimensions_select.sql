@@ -1,15 +1,21 @@
 use Front
 
--- Единицы изм
-select id, sizeid as name, 
-portionrate as factor from [size] 
+-- Единицы измерения
+select cs.id, cs.groupid as group_id, csg.description as group_name,
+cs.shortname as short_name, cs.description as name
+from bm_classifierSizes as cs
+inner join bm_classifierSizesGroup as csg on cs.groupid = csg.id
 
-select 'insert into dim_ranges(external_id, name, factor ) values ('
-    + cast(id as varchar(max)) + ','''   
-    + [sizeid] + ''','  
-    + caST(portionrate as varchar(max))   + ');' 
+select 'insert into dim_ranges(external_id, group_id, group_name, short_name, name) values ('
+    + cast(cs.id as varchar(max)) + ','
+    + cast(cs.groupid as varchar(max)) + ','''
+    + csg.description + ''','''
+    + cs.shortname + ''','''
+    + cs.description + ''');'
     as [sql]
- from [size] 
+from bm_classifierSizes as cs
+inner join bm_classifierSizesGroup as csg on cs.groupid = csg.id
+order by cs.id
 
 
 -- категории
