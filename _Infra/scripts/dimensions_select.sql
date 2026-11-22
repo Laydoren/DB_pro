@@ -69,35 +69,27 @@ from
 
 SELECT * FROM product;
 -- Товары
-select id, productid as code, description as name,categoryid as category_id, sizeid as range_id
+select id, productid as code, description as name
 from product
 order by id
 
-select 'insert into dim_products(external_id, code, name, category_id, range_id) values ('
+select 'insert into dim_products(external_id, code, name) values ('
     + cast(id as varchar(max)) + ','''
-    + code + ''','''
-    + name + ''','
-    + isnull(cast(category_id as varchar(max)), 'null') + ','
-    + isnull(cast(range_id as varchar(max)), 'null') + ');'
+    + productid + ''','''
+    + description + ''');'
     as [sql]
-from
-(
-    select id, productid as code, description as name,
-        nullif(categoryid,0) as category_id, nullif(sizeid,0) as range_id
-    from product
-) as t1
+from product
 order by id
 
 
 -- Типы документов
 SELECT * FROM bm_JournalTypeDocuments;
-select id, description as name, JournalID as journal_id
+select id, description as name
 from bm_JournalTypeDocuments
 
-select 'insert into dim_document_types(external_id, name, journal_id) values ('
+select 'insert into dim_document_types(external_id, name) values ('
     + cast(id as varchar(max)) + ','''
-    + description + ''','
-    + cast(JournalID as varchar(max)) + ');'
+    + description + ''');'
     as [sql]
 from bm_JournalTypeDocuments
 order by id
@@ -120,15 +112,14 @@ order by transtypeid
 
 -- Сотрудники
 SELECT * FROM personnel;
-select personid as id, lastname as last_name, firstname as first_name, middlename as middle_name, securityaccess as security_access 
+select personid as id, lastname as last_name, firstname as first_name, middlename as middle_name
 from personnel
 
-select 'insert into dim_personnel(external_id, last_name, first_name, middle_name, security_access) values ('
+select 'insert into dim_personnel(external_id, last_name, first_name, middle_name) values ('
     + cast(personid as varchar(max)) + ','''
     + lastname + ''','''
     + firstname + ''','''
-    + middlename + ''','
-    + isnull(cast(securityaccess as varchar(max)), 'null') + ');'
+    + middlename + ''');'
     as [sql]
 from personnel
 order by personid
@@ -136,13 +127,12 @@ order by personid
 
 -- Склады
 SELECT * FROM storages;
-select id, description as name, CompanyID as company_id 
+select id, description as name
 from storages
 
-select 'insert into dim_storages(external_id, name, company_id) values ('
+select 'insert into dim_storages(external_id, name) values ('
     + cast(id as varchar(max)) + ','''
-    + description + ''','
-    + isnull(cast(CompanyID as varchar(max)), 'null') + ');'
+    + description + ''');'
     as [sql]
 from storages
 order by id
