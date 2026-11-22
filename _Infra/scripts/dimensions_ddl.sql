@@ -58,8 +58,6 @@ create table dim_products
     external_id bigint not null unique,
     code text,
     name text,
-    category_id bigint,
-    range_id bigint,
     date_add timestamp default now()
 );
 
@@ -73,7 +71,6 @@ create table dim_document_types
     id bigint primary key default nextval('public.seq_dim_document_types'),
     external_id bigint not null unique,
     name text,
-    journal_id bigint,
     date_add timestamp default now()
 );
 
@@ -104,7 +101,6 @@ create table dim_personnel
     last_name text,
     first_name text,
     middle_name text,
-    security_access int,
     date_add timestamp default now()
 );
 
@@ -118,7 +114,6 @@ create table dim_storages
     id bigint primary key default nextval('public.seq_dim_storages'),
     external_id bigint not null unique,
     name text,
-    company_id bigint,
     date_add timestamp default now()
 );
 
