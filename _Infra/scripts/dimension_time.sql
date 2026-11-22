@@ -13,6 +13,8 @@ BEGIN
         quarter_name TEXT NOT NULL
     );
 
+    COMMENT ON TABLE dim_time IS 'Справочник времени по месецам';
+
 END $$;
 
 
