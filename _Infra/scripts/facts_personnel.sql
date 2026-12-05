@@ -11,7 +11,6 @@ BEGIN
         time_id INT NOT NULL,
         personnel_id INT NOT NULL,
         job_id INT NOT NULL,
-        job_title TEXT,
         start_date TIMESTAMP NOT NULL,
         stop_date TIMESTAMP,
         auto_hours NUMERIC(10,2),
@@ -22,7 +21,6 @@ BEGIN
     COMMENT ON TABLE fact_personnel IS 'Таблица фактов по персоналу';
     COMMENT ON COLUMN fact_personnel.personnel_id IS 'Код сотрудника';
     COMMENT ON COLUMN fact_personnel.job_id IS 'Код должности';
-    COMMENT ON COLUMN fact_personnel.job_title IS 'Название должности';
     COMMENT ON COLUMN fact_personnel.start_date IS 'Начало смены';
     COMMENT ON COLUMN fact_personnel.stop_date IS 'Окончание смены';
     COMMENT ON COLUMN fact_personnel.auto_hours IS 'Время отработано (авто подсчёт)';
