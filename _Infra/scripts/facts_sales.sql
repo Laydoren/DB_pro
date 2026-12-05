@@ -20,7 +20,8 @@ BEGIN
         ticket_date TIMESTAMP NOT NULL,
         quantity NUMERIC(10,3) NOT NULL,
         price NUMERIC(10,3) NOT NULL,
-        amount NUMERIC(10,3) NOT NULL
+        amount NUMERIC(10,3) NOT NULL,
+        date_add TIMESTAMP NOT NULL DEFAULT NOW()
 
     );
 

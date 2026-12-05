@@ -15,7 +15,8 @@ BEGIN
         stop_date TIMESTAMP,
         auto_hours NUMERIC(10,2),
         manual_hours NUMERIC(10,2),
-        card_number TEXT NOT NULL
+        card_number TEXT NOT NULL,
+        date_add TIMESTAMP NOT NULL DEFAULT NOW()
     );
 
     COMMENT ON TABLE fact_personnel IS 'Таблица фактов по персоналу';
