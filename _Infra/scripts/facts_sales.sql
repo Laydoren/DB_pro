@@ -11,7 +11,7 @@ BEGIN
         time_id INT NOT NULL,
         company_id INT NOT NULL,
         storage_id INT NOT NULL,
-        transaction_type_id INT,
+        transaction_type_id INT NOT NULL,
         product_id INT NOT NULL,
         range_id INT NOT NULL,
         category_id INT NOT NULL,

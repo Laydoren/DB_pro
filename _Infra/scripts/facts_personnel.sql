@@ -12,10 +12,10 @@ BEGIN
         personnel_id INT NOT NULL,
         job_id INT NOT NULL,
         start_date TIMESTAMP NOT NULL,
-        stop_date TIMESTAMP,
-        auto_hours NUMERIC(10,2),
-        manual_hours NUMERIC(10,2),
-        card_number TEXT NOT NULL,
+        stop_date TIMESTAMP NOT NULL,
+        auto_hours NUMERIC(5,2),
+        manual_hours NUMERIC(5,2),
+        card_id INT NOT NULL,
         date_add TIMESTAMP NOT NULL DEFAULT NOW()
     );
 
@@ -26,7 +26,7 @@ BEGIN
     COMMENT ON COLUMN fact_personnel.stop_date IS 'Окончание смены';
     COMMENT ON COLUMN fact_personnel.auto_hours IS 'Время отработано (авто подсчёт)';
     COMMENT ON COLUMN fact_personnel.manual_hours IS 'Время отработано (ручной подсчёт)';
-    COMMENT ON COLUMN fact_personnel.card_number IS 'Номер карты';
+    COMMENT ON COLUMN fact_personnel.card_id IS 'Код карты';
 
     END;
 
